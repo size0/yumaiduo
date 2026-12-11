@@ -1,0 +1,314 @@
+{
+  "source": "historical completed receipt display and verified deduction 2026-11-29; executable fixes preserved",
+  "files": [
+    {
+      "path": "application/__init__.py",
+      "source_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "narrowed": false
+    },
+    {
+      "path": "application/agent_channel_identity.py",
+      "source_sha256": null,
+      "origin": "owned multi-platform Agent integration",
+      "sha256": "42965eebcdc0abae337e1cb3eaa794eb3e206c79fa067075ac04504336b40f35",
+      "narrowed": true
+    },
+    {
+      "path": "application/channel_contract.py",
+      "source_sha256": "c137a97404b06b60a82a91c5b54f68b60b13fd5c2e303823ec5a3ab29fbacff4",
+      "sha256": "c137a97404b06b60a82a91c5b54f68b60b13fd5c2e303823ec5a3ab29fbacff4",
+      "narrowed": false
+    },
+    {
+      "path": "application/channel_policy.py",
+      "source_sha256": "44547a55a17e514756699f9eb2ac4ef4105b1a06daa1ab832333d1b635c10c59",
+      "sha256": "44547a55a17e514756699f9eb2ac4ef4105b1a06daa1ab832333d1b635c10c59",
+      "narrowed": false
+    },
+    {
+      "path": "application/channel_reception.py",
+      "source_sha256": "5230f4331be29ea6f5b62c30cf5f7692998627669d35918152bf058ebfe36953",
+      "sha256": "5230f4331be29ea6f5b62c30cf5f7692998627669d35918152bf058ebfe36953",
+      "narrowed": false
+    },
+    {
+      "path": "application/channel_supplier_transport.py",
+      "source_sha256": "abdcc8e587bdce388557154c372a02253ffbe14d6ad02ed767613010d69ca773",
+      "sha256": "abdcc8e587bdce388557154c372a02253ffbe14d6ad02ed767613010d69ca773",
+      "narrowed": false
+    },
+    {
+      "path": "application/customer_agent_fulfillment.py",
+      "source_sha256": null,
+      "origin": "owned frozen paid-order fulfillment",
+      "sha256": "676cbd458284ff86dddffff4dfe4bdbe731ed65f230e7888e6b55c13308a257c",
+      "narrowed": true
+    },
+    {
+      "path": "application/customer_agent_intercept.py",
+      "source_sha256": null,
+      "origin": "owned buyer interception worker",
+      "sha256": "856208ac24a527c2c1df7883db9abf0be45ecefd2609917babf2014984c0d3f6",
+      "narrowed": true
+    },
+    {
+      "path": "application/customer_agent_ledger.py",
+      "source_sha256": "0de1d5e4b9323c629172634369b0e0efa1fe1a76a2625b507e21076ba111642c",
+      "sha256": "1d2941e167810de2db43cc20cb8a2ca82fc8d35ec343b05c328b092c4ffc8b9f",
+      "narrowed": true,
+      "fix": "Separate verified platform completion from original unknown price-change receipt"
+    },
+    {
+      "path": "application/customer_agent_liangpiao.py",
+      "source_sha256": "8d657f944d3ca1a587faf3e3e222cec8392e6a04c0ca5e193d3ebb2ace214287",
+      "sha256": "52a324bd5bc37f9c01d637699ce6bab671325d68ab48b38038651e9cb8a5348c",
+      "narrowed": true
+    },
+    {
+      "path": "application/customer_agent_pricing.py",
+      "source_sha256": "8a70e4d2243e96b03a3a94c08adf964d74d80f08970e3597630725b388ac0045",
+      "sha256": "7e5087703839d4aac7bc715412dd5b70c262b14a45815aa154a63493805e0a60",
+      "narrowed": true
+    },
+    {
+      "path": "application/customer_agent_resolution.py",
+      "source_sha256": null,
+      "origin": "owned exceptional ticket delivery permission",
+      "sha256": "d434fcc2580522087e44e9bba0609ea5b9ff0841ceb7a34a01e838aa135a922e",
+      "narrowed": true
+    },
+    {
+      "path": "application/customer_agent_settings.py",
+      "source_sha256": "64c7efd77906219cf08f046acdf19504a42c8c0f008a723e4e905d89bc057c01",
+      "sha256": "1c8b08fb82f332495c6ae2d1a93accc1923a36c3b4fffc58bbba8b5553bcae8e",
+      "narrowed": true
+    },
+    {
+      "path": "application/customer_agent_settings_lock.py",
+      "source_sha256": "b2a66988f0cfff6cd6a6c5d42d30e263084bf4f652988443fc00f5bb68ba37af",
+      "sha256": "b2a66988f0cfff6cd6a6c5d42d30e263084bf4f652988443fc00f5bb68ba37af",
+      "narrowed": false
+    },
+    {
+      "path": "application/customer_agent_ticket_guide.py",
+      "source_sha256": null,
+      "origin": "owned optional post-delivery ticket instructions",
+      "sha256": "cc1c206c494a2922a8851632e8042507ea8188e326f7437cbe34656ddb2a3e95",
+      "narrowed": true
+    },
+    {
+      "path": "application/customer_agent_wanda_pricing.py",
+      "source_sha256": null,
+      "narrowed": true,
+      "sha256": "f13514a66289946809be847d42e91cc3612223b80778113144a29224ead86064"
+    },
+    {
+      "path": "application/customer_channel_order_facts.py",
+      "source_sha256": null,
+      "origin": "owned current Runtime PDD payment integration",
+      "narrowed": true,
+      "sha256": "007a9dab8356c91bec34d51f1f0afb8b148df78a56b270e1f844b9e0e188a665"
+    },
+    {
+      "path": "application/customer_channel_payment.py",
+      "source_sha256": null,
+      "origin": "owned current Runtime PDD payment integration",
+      "narrowed": true,
+      "sha256": "89e2ba4fdb99414dd7c90c0444e5c06360d1f451a61706a6e24f144e010ca8f3"
+    },
+    {
+      "path": "application/customer_channel_settings.py",
+      "source_sha256": null,
+      "sha256": "4c3e2f44d11c187ea7939c50f8e04ec7922d37735720ff4b63666e34b6108684",
+      "narrowed": true,
+      "origin": "owned current-shop Xianyu reception policy"
+    },
+    {
+      "path": "application/customer_channel_settlement.py",
+      "source_sha256": null,
+      "narrowed": true,
+      "sha256": "9334d29185cecf1ae0a9fd1c76ed57aa76c866a690e08472d0aff9fa4ba6d6a5"
+    },
+    {
+      "path": "application/data_paths.py",
+      "source_sha256": "1754269d3c6babb690df2b626fc582f40bfb17ff648638b503c1e4543540d8b5",
+      "sha256": "1754269d3c6babb690df2b626fc582f40bfb17ff648638b503c1e4543540d8b5",
+      "narrowed": false
+    },
+    {
+      "path": "application/model_config.py",
+      "source_sha256": "cdbd7faade3d8612d86cb54dbe8bdb0babfcd20ae993509175b61bb3e149c52d",
+      "sha256": "a02bee8a3d9c75139f01d05a9fad37cb4f84783713ab44e2b1c1132b4813e3e5",
+      "narrowed": true
+    },
+    {
+      "path": "application/node_seat_png.py",
+      "source_sha256": "1cde76f132a233f7945a290fd7ba9aefc79fef0b93843b3d7ebec22600a0a914",
+      "sha256": "3801e9c3b2ce524cf3912b26c81ff2b176c43d6328a656b5d6563283c62070d3",
+      "narrowed": true,
+      "fix": "Quantize restricted SVG rectangles before Pillow drawing; preserve scene and seat data"
+    },
+    {
+      "path": "application/purchase_plan.py",
+      "source_sha256": "0f86c277c37275797e422e0942a941ca974a22729dbb23ed6205115f36c422f2",
+      "sha256": "ebfa6e7bed077680ad78463f46c452c995d625e63678b3fbc182eb7528c85dd4",
+      "narrowed": true
+    },
+    {
+      "path": "application/record_view.py",
+      "source_sha256": "6e77ec49b9cec382f60c59217545f6a006dc727b15055302acf5e08d2f4563b3",
+      "sha256": "ba45c5c3f1f7f8e7c8d09ad2d7baccc008927ae05974b8d10b7f87a569421779",
+      "narrowed": true
+    },
+    {
+      "path": "application/shop_scope.py",
+      "source_sha256": "bb69b742e093afc5ce098169a95aefbc0cb7e70133df10a53b9878b472816b1d",
+      "sha256": "bb69b742e093afc5ce098169a95aefbc0cb7e70133df10a53b9878b472816b1d",
+      "narrowed": false
+    },
+    {
+      "path": "application/store.py",
+      "source_sha256": "fd8303b066279a1230ecef01669f5aebabd7f420c7cf74fea4e91824e86df511",
+      "sha256": "fd8303b066279a1230ecef01669f5aebabd7f420c7cf74fea4e91824e86df511",
+      "narrowed": false
+    },
+    {
+      "path": "application/supplier_test_guard.py",
+      "source_sha256": "42fe3d4a0876b39371bd473fb2c4419694e8eabd58062704ee328574558e7fd3",
+      "sha256": "42fe3d4a0876b39371bd473fb2c4419694e8eabd58062704ee328574558e7fd3",
+      "narrowed": false
+    },
+    {
+      "path": "application/ticket_image.py",
+      "source_sha256": "3ef00d010cda743f0791c3f151e154f4b1d706c64a329a70d93ddfd90c3b5624",
+      "sha256": "3ef00d010cda743f0791c3f151e154f4b1d706c64a329a70d93ddfd90c3b5624",
+      "narrowed": false
+    },
+    {
+      "path": "application/xianyu_reception.py",
+      "source_sha256": null,
+      "sha256": "57c64cfc0213b91b30e00de2bb6c004cd8ad283e61c0424a3bda7464ea0761dc",
+      "narrowed": true,
+      "origin": "owned current-shop Xianyu reception policy"
+    },
+    {
+      "path": "domain/__init__.py",
+      "source_sha256": "898edd031aa8e8f00498e69706d2ddf1c51ae7d9b59a33df8c4937033742369d",
+      "sha256": "898edd031aa8e8f00498e69706d2ddf1c51ae7d9b59a33df8c4937033742369d",
+      "narrowed": false
+    },
+    {
+      "path": "domain/quote_rules.py",
+      "source_sha256": "7dd64353b5649c7b55390c9ffc3cdf47a0749dafb9552577ec54991dc49799ff",
+      "sha256": "6adb86716c069249c00d92d182636daaa599bdab1a5a943d4d8f10706c93766f",
+      "narrowed": true
+    },
+    {
+      "path": "integrations/__init__.py",
+      "source_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "narrowed": false
+    },
+    {
+      "path": "integrations/liangpiao/__init__.py",
+      "source_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "narrowed": false
+    },
+    {
+      "path": "integrations/liangpiao/api.py",
+      "source_sha256": "eefd3cdf3c4d2b5a1f9111344de75546935e66c08de4fdf74a7ec71e2e16cb42",
+      "sha256": "eefd3cdf3c4d2b5a1f9111344de75546935e66c08de4fdf74a7ec71e2e16cb42",
+      "narrowed": false
+    },
+    {
+      "path": "integrations/liangpiao/client.py",
+      "source_sha256": "10c6fda1d131f05c541ce3c171ab1255c51b00f2a899eaf6b3da6494f58ae3e8",
+      "sha256": "10c6fda1d131f05c541ce3c171ab1255c51b00f2a899eaf6b3da6494f58ae3e8",
+      "narrowed": false
+    },
+    {
+      "path": "integrations/liangpiao/signature.py",
+      "source_sha256": "01809ccdb1dc20c5dd9d12719ba858d8fdde7de90cbd5d3d250bad89132cbdd5",
+      "sha256": "01809ccdb1dc20c5dd9d12719ba858d8fdde7de90cbd5d3d250bad89132cbdd5",
+      "narrowed": false
+    },
+    {
+      "path": "integrations/model/__init__.py",
+      "source_sha256": null,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "narrowed": true,
+      "origin": "owned Agent configuration integration"
+    },
+    {
+      "path": "integrations/model/connection.py",
+      "source_sha256": null,
+      "sha256": "3a99cf7bf447fa80dd692c1f689b450a27ad5b1b2db7f1d0f94d51df47757229",
+      "narrowed": true,
+      "origin": "owned Agent configuration integration"
+    },
+    {
+      "path": "integrations/yumaiduo/__init__.py",
+      "source_sha256": "c07e962cb600ca789cc02f9563f348ec22028e8e77aa3e74489ea875757263b5",
+      "sha256": "c07e962cb600ca789cc02f9563f348ec22028e8e77aa3e74489ea875757263b5",
+      "narrowed": false
+    },
+    {
+      "path": "integrations/yumaiduo/shop_client.py",
+      "source_sha256": "d6a05ebc0f5182c771526ed1adc1001bbb91a77926589ae4c931c4d04f662636",
+      "sha256": "d6a05ebc0f5182c771526ed1adc1001bbb91a77926589ae4c931c4d04f662636",
+      "narrowed": false
+    },
+    {
+      "path": "integrations/yumaiduo/signature.py",
+      "source_sha256": "2a29da5ff51b3753af9cb93cc105354cc2f9fe781031dd913a740c6723324a56",
+      "sha256": "2a29da5ff51b3753af9cb93cc105354cc2f9fe781031dd913a740c6723324a56",
+      "narrowed": false
+    },
+    {
+      "path": "qa.py",
+      "source_sha256": "451c2d394a826c18a9f986445c2cc7537488bda7f10b1b89a660eb4964513ece",
+      "sha256": "451c2d394a826c18a9f986445c2cc7537488bda7f10b1b89a660eb4964513ece",
+      "narrowed": false
+    },
+    {
+      "path": "settings.py",
+      "source_sha256": "4c86349de5a738f376e2ef2160cf50bdbfe9d57787dfa1646b4a21d2ef54706c",
+      "sha256": "c41c83e1f9e212c8b2ccf448c523cad98f2659c27794921e3c4bf1cf55144f43",
+      "narrowed": true
+    },
+    {
+      "path": "templates.py",
+      "source_sha256": "1dfbf6df215f3b31757e18aa236e7cf344ccb38cabbe943684cf733a610c73a4",
+      "sha256": "1dfbf6df215f3b31757e18aa236e7cf344ccb38cabbe943684cf733a610c73a4",
+      "narrowed": false
+    },
+    {
+      "path": "application/customer_taobao_payment.py",
+      "source_sha256": null,
+      "narrowed": true,
+      "origin": "independent official Taobao TOP payment and frozen acknowledged card verification",
+      "sha256": "931b2a3c243593169d786a8ab3a5d79a2ab26b8229fb1155b12845c1d9ed8aba"
+    },
+    {
+      "path": "application/customer_agent_lp_refresh.py",
+      "sha256": "7663933263ddb3b9b5412cf25aa9c9ab820407123a0559acf17d62a079fe2bd0",
+      "source_sha256": "6ffbda364bfec481e9f8e7f5e71abedbe1c81502d26f8026b78541f4c2c40f51",
+      "narrowed": true
+    }
+  ],
+  "update": "2026-11-12 human pause configuration and send authorization integration",
+  "channel_integration": "multichannel-agent-20261111-01",
+  "existing_online_hash_reconciliation": [
+    {
+      "path": "application/customer_agent_pricing.py",
+      "sha256": "7e5087703839d4aac7bc715412dd5b70c262b14a45815aa154a63493805e0a60"
+    },
+    {
+      "path": "domain/quote_rules.py",
+      "sha256": "6adb86716c069249c00d92d182636daaa599bdab1a5a943d4d8f10706c93766f"
+    }
+  ],
+  "last_patch": "unified-requote-effective-config-20261128"
+}

@@ -1,0 +1,3 @@
+.taobao-publish-form{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;max-width:1000px;margin:24px 0}.taobao-publish-form label{display:flex;flex-direction:column;gap:8px;font-size:14px}.taobao-publish-form input,.taobao-publish-form textarea,.taobao-publish-form select{padding:10px;border:1px solid var(--border,#d6dce5);border-radius:8px;font:inherit;background:var(--bg,#fff);color:inherit}.taobao-publish-form input[type=checkbox]{align-self:flex-start}.taobao-publish-form textarea{min-height:100px;resize:vertical}.taobao-publish-form button{min-height:42px;cursor:pointer}@media(max-width:700px){.taobao-publish-form{grid-template-columns:1fr}}
+
+.taobao-publisher{padding:24px}.taobao-publish-form label{text-align:left;align-items:stretch}

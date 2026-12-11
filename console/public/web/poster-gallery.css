@@ -1,0 +1,31 @@
+/* Scope all gallery rules to the publishing form; leave the workbench navigation intact. */
+#ai-movie-card[hidden]{display:none!important}
+#ai-movie-card .ai-promo-wrap{background:transparent;border:0;border-top:1px solid var(--ops-ui-border);border-radius:0;padding:18px 0 0;margin-top:20px;gap:16px}
+#ai-movie-card .ai-promo-wrap b{font-size:14px;color:var(--text)}
+#ai-movie-card .ai-promo-wrap span{font-size:12px;line-height:1.6;color:var(--text-dim)}
+#ai-movie-card #ai-promo-load{background:var(--ops-ui-surface);border:1px solid var(--ops-ui-soft-2);border-radius:8px;color:var(--ops-ui-accent-text);padding:8px 12px;font-size:12px;white-space:nowrap}
+#ai-promo-assets.poster-gallery{display:flex!important;flex-wrap:wrap;align-items:flex-start;gap:14px;margin-top:14px}
+#ai-promo-assets .poster-card{position:relative;flex:0 0 130px;width:130px;box-sizing:border-box;overflow:hidden;border:1px solid var(--ops-ui-border);border-radius:10px;background:var(--ops-ui-surface);transition:border-color .15s,box-shadow .15s}
+#ai-promo-assets .poster-card.is-selected{border-color:var(--ops-ui-accent);box-shadow:0 0 0 2px var(--ops-ui-soft)}
+#ai-promo-assets .poster-card .poster-select{position:relative;display:block;width:100%;box-sizing:border-box;border:0;border-radius:0;padding:7px 7px 0;background:transparent;color:var(--text);text-align:left;cursor:pointer}
+#ai-promo-assets .poster-frame{display:flex;align-items:center;justify-content:center;width:100%;height:198px;overflow:hidden;border-radius:5px;background:var(--ops-ui-surface-alt)}
+#ai-promo-assets .poster-card .poster-image{display:block;width:100%!important;height:100%!important;max-height:none!important;object-fit:contain!important;background:var(--ops-ui-surface-alt)}
+#ai-promo-assets .poster-name{display:block;padding:9px 1px 3px;font-size:12px;line-height:18px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#ai-promo-assets .poster-selected-mark{display:none;position:absolute;top:12px;right:12px;padding:4px 6px;border-radius:5px;background:var(--ops-ui-accent);color:var(--text-inverse);font-size:10px;line-height:1}
+#ai-promo-assets .is-selected .poster-selected-mark{display:block}
+#ai-promo-assets .poster-card .poster-preview{display:block;width:100%;padding:5px 8px 9px;box-sizing:border-box;border:0;border-radius:0;background:var(--ops-ui-surface);color:var(--ops-ui-accent-text);font-size:11px;text-align:left;cursor:pointer}
+#ai-promo-assets .poster-card button:focus-visible{outline:2px solid var(--ops-ui-accent);outline-offset:-3px}
+#ai-promo-assets .poster-select:disabled{cursor:wait}
+#ai-promo-assets .poster-waiting{font-size:11px;color:var(--text-dim);text-align:center;line-height:1.6;padding:8px}
+#ai-promo-assets .poster-pending,#ai-promo-assets .poster-skeleton{background:linear-gradient(100deg,var(--ops-ui-surface-alt) 20%,var(--ops-ui-surface-alt) 45%,var(--ops-ui-surface-alt) 70%);background-size:200% 100%;animation:poster-shimmer 1.5s ease infinite}
+#ai-promo-assets .poster-skeleton{flex:0 0 130px;height:253px;border-radius:10px}
+#ai-promo-assets .poster-empty{margin:0;padding:16px 0;color:var(--text-dim);font-size:13px}
+.poster-original-dialog{box-sizing:border-box;border:1px solid var(--ops-ui-border);border-radius:14px;padding:0;width:min(720px,92vw);max-height:92vh;background:var(--ops-ui-surface);box-shadow:0 20px 80px #0003}
+.poster-original-dialog::backdrop{background:#151411a6}
+.poster-dialog-top{display:flex;justify-content:space-between;align-items:center;gap:20px;padding:14px 18px;border-bottom:1px solid var(--ops-ui-border);font-size:13px}
+.poster-dialog-top button{border:1px solid var(--ops-ui-border);border-radius:7px;background:var(--ops-ui-surface);padding:6px 12px;color:var(--text-dim);cursor:pointer}
+.poster-dialog-body{display:grid;place-items:center;min-height:180px;padding:12px;background:var(--ops-ui-surface-alt);color:var(--text-dim);font-size:13px}
+.poster-dialog-body img{display:block;max-width:100%;max-height:calc(88vh - 80px);object-fit:contain}
+@keyframes poster-shimmer{to{background-position:-200% 0}}
+@media(prefers-reduced-motion:reduce){#ai-promo-assets .poster-pending,#ai-promo-assets .poster-skeleton{animation:none}}
+@media(max-width:600px){#ai-promo-assets.poster-gallery{gap:10px}#ai-promo-assets .poster-card{flex-basis:calc((100% - 20px)/3);width:auto}#ai-promo-assets .poster-frame{height:160px}}

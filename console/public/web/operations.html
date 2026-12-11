@@ -1,0 +1,154 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<script src="operations-original-theme.js"></script>
+<title>商品运营 · 票务工作台</title>
+<link rel="stylesheet" href="style.css"><link rel="stylesheet" href="operations.css?v=20261105-action-dialog"><link rel="stylesheet" href="taobao-publish.css"><link rel="stylesheet" href="operations-publish-v2.css?v=20261101-address2">
+<link rel="stylesheet" href="poster-gallery.css?v=20261026-2"><link rel="stylesheet" href="operations-workspace.css?v=20261026-8"><link rel="stylesheet" href="platform-context.css"><link rel="stylesheet" href="operations-original-inline.css"></head>
+<body>
+<div class="theme-picker" id="theme-picker"></div><div class="orb" aria-hidden="true"></div>
+<div class="app-shell">
+<aside class="ticket-sidebar" aria-label="主导航">
+  <div class="ticket-sidebar-brand">
+    <div class="brand-icon" role="img" aria-label="电影票务"><svg xmlns="http://www.w3.org/2000/svg" width="25" height="25" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h16a1 1 0 0 1 1 1v3a3 3 0 0 0 0 6v3a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1v-3a3 3 0 0 0 0-6V6a1 1 0 0 1 1-1Z"/><path d="M8 5v2m0 3v4m0 3v2"/><path d="m12 9 5 3-5 3Z"/></svg></div>
+  </div>
+  <nav class="ticket-sidebar-nav sidebar-scroll" aria-label="页面">
+<a class="ticket-nav-item" href="shops"><svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m2 7 2.5-4h15L22 7"></path><path d="M2 7h20v3a3 3 0 0 1-6 0 3 3 0 0 1-6 0 3 3 0 0 1-6 0z"></path><path d="M4 12v8a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-8"></path><path d="M10 21v-5h4v5"></path></svg><span class="nav-text"><span class="nav-title">店铺管理</span><span class="nav-sub">本店授权 · 平台状态</span></span></a>
+<a class="ticket-nav-item" href="assistant"><svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="20" height="14" x="2" y="3" rx="2"></rect><line x1="8" x2="16" y1="21" y2="21"></line><line x1="12" x2="12" y1="17" y2="21"></line></svg><span class="nav-text"><span class="nav-title">AI助理</span><span class="nav-sub">接管时机 · 人设 · 记忆</span></span></a>
+<a class="ticket-nav-item" href="replies"><svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path></svg><span class="nav-text"><span class="nav-title">回复文案</span><span class="nav-sub">按阶段管理话术</span></span></a>
+<a class="ticket-nav-item" href="qa"><svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"></circle><path d="m21 21-4.3-4.3"></path></svg><span class="nav-text"><span class="nav-title">关键词回复</span><span class="nav-sub">逐字可控的话术</span></span></a>
+<a class="ticket-nav-item" href="rules"><svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"></path><path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4Z"></path></svg><span class="nav-text"><span class="nav-title">报价规则</span><span class="nav-sub">卖多少钱 · 分工规则</span></span></a>
+<a class="ticket-nav-item" href="quotes"><svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><path d="M14 2v6h6"></path><path d="M9 15h6"></path><path d="M9 11h2"></path></svg><span class="nav-text"><span class="nav-title">报价记录</span><span class="nav-sub">报过哪些价 · 毛利</span></span></a>
+<a class="ticket-nav-item" href="orders"><svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="8" cy="21" r="1"></circle><circle cx="19" cy="21" r="1"></circle><path d="M2.05 2.05h2l2.66 12.42a2 2 0 0 0 2 1.58h9.78a2 2 0 0 0 1.95-1.57l1.65-7.43H5.12"></path></svg><span class="nav-text"><span class="nav-title">订单管理</span><span class="nav-sub">出票记录与追踪</span></span></a>
+<a class="ticket-nav-item active" href="operations" aria-current="page"><svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 3v18h18M7 16v-4m5 4V7m5 9v-7"/></svg><span class="nav-text"><span class="nav-title">商品运营</span><span class="nav-sub">商品、擦亮、发布与数据</span></span></a>
+<a class="ticket-nav-item" href="features"><svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12.22 2h-.44a2 2 0 0 0-2 2v.18a2 2 0 0 1-1 1.73l-.43.25a2 2 0 0 1-2 0l-.15-.08a2 2 0 0 0-2.73.73l-.22.38a2 2 0 0 0 .73 2.73l.15.1a2 2 0 0 1 1 1.72v.51a2 2 0 0 1-1 1.74l-.15.09a2 2 0 0 0-.73 2.73l.22.38a2 2 0 0 0 2.73.73l.15-.08a2 2 0 0 1 2 0l.43.25a2 2 0 0 1 1 1.73V20a2 2 0 0 0 2 2h.44a2 2 0 0 0 2-2v-.18a2 2 0 0 1 1-1.73l.43-.25a2 2 0 0 1 2 0l.15.08a2 2 0 0 0 2.73-.73l.22-.39a2 2 0 0 0-.73-2.73l-.15-.08a2 2 0 0 1-1-1.74v-.5a2 2 0 0 1 1-1.74l.15-.09a2 2 0 0 0 .73-2.73l-.22-.38a2 2 0 0 0-2.73-.73l-.15.08a2 2 0 0 1-2 0l-.43-.25a2 2 0 0 1-1-1.73V4a2 2 0 0 0-2-2z"></path><circle cx="12" cy="12" r="3"></circle></svg><span class="nav-text"><span class="nav-title">功能设置</span><span class="nav-sub">机器怎么运转</span></span></a>
+  </nav>
+  <div class="ticket-sidebar-foot">
+    <span>2026.10.14</span>
+    <span class="ops-original-style-1">
+      <span class="dot-online"></span>在线</span>
+  </div>
+</aside>
+<div class="app-main"><main class="ops-main">
+  <header><div><p class="ops-eyebrow">店铺经营</p><h1>商品运营</h1><p>管理商品、查看经营表现与执行记录</p></div>
+    <label class="console-legacy-account">当前店铺<select id="ops-shop" aria-label="当前店铺"><option value="">正在读取店铺…</option></select></label>
+  </header>
+  <nav class="ops-tabs" aria-label="运营模块">
+    <button data-tab="products" aria-pressed="true">商品管理</button>
+    <button data-tab="publishing" aria-pressed="false">发布商品</button>
+    <button data-tab="creative-settings" aria-pressed="false">创作设置</button>
+    <button data-tab="auto-publishing" aria-pressed="false">自动发布</button>
+    <button data-tab="polish" aria-pressed="false">定时擦亮</button>
+    <button data-tab="analytics" aria-pressed="false">数据看板</button>
+    <button data-tab="tasks" aria-pressed="false">任务记录</button>
+  </nav>
+  <p id="ops-error" role="alert" hidden></p>
+<section id="ops-polish" class="ops-panel" hidden>
+    <h2>每日擦亮</h2>
+    <form id="ops-polish-form">
+      <p><label><input id="ops-polish-enabled" type="checkbox">启用每日擦亮</label></p>
+      <p><label>执行时间（北京时间） <input id="ops-polish-time" type="time" required value="09:00"></label></p>
+      <p><label>擦亮范围 <select id="ops-polish-mode"><option value="all">全店在售商品</option><option value="selected">指定商品</option></select></label></p>
+      <p><label>指定商品 ID（每行一个，最多 100 件）<textarea id="ops-polish-items" rows="5"></textarea></label></p>
+      <p class="ops-note">全店在售商品采用 H5 单品接口逐件擦亮，每件独立记录结果。开启后当天执行时间已过，会在下一次调度时执行；关闭会暂停尚未执行的定时擦亮任务，已开始的任务仍会记录结果。</p>
+      <button type="submit" id="ops-polish-save">保存设置</button><span id="ops-polish-result" role="status"></span>
+    </form>
+  </section>
+  <section id="ops-publishing" class="ops-panel ai-publish-page" hidden>
+  <div class="ai-publish-grid">
+    <main class="ai-publish-main">
+      <div class="ai-kind-tabs" role="group" aria-label="商品类型"><button type="button" class="active" data-ai-kind="movie_specific" aria-pressed="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="3"/><path d="M8 4v16M16 4v16M3 9h5M3 15h5M16 9h5M16 15h5"/></svg><span>单部电影</span></button><button type="button" data-ai-kind="generic" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M4 5h16a1 1 0 0 1 1 1v4a2 2 0 0 0 0 4v4a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1v-4a2 2 0 0 0 0-4V6a1 1 0 0 1 1-1Z"/><path d="M15 5v3m0 3v2m0 3v3"/></svg><span>通用电影票</span></button><button type="button" data-ai-kind="wanda_member" aria-pressed="false"><span>万达会员座</span></button></div>
+      <section class="ai-card ai-movie-card" id="ai-movie-card"><div class="ai-step"><b>1</b><h2>选择电影</h2></div><label for="ai-movie-select">影片名称</label><select id="ai-movie-select" disabled class="ops-original-style-2"><option value="">正在加载良票影片…</option></select><div class="ai-selected-facts" id="ai-selected-facts"></div><label class="ai-cinema-label">服务影院<input id="ai-cinema" placeholder="填写具体影院门店（可选）"></label><div class="ai-promo-wrap"><div><b>良票宣发素材</b><span id="ai-promo-status">选择影片后可加载海报</span></div><button type="button" id="ai-promo-load" disabled>重新加载</button></div><div class="ai-promo-assets" id="ai-promo-assets"></div></section>
+      <section class="ai-card"><div class="ai-step"><b>2</b><h2>生成商品图文</h2><button type="button" class="ai-generate" id="ai-generate">✦ 一键生成（图片 + 标题 + 文案）</button></div><p class="ai-muted">生成两张完整 AI 图片：主图和下单流程图。通用主图自动轮换配色和版式。单片使用良票海报作参考，生成后请检查文字与画面。</p></section>
+      <section class="ai-card ai-results"><div class="ai-step"><b>3</b><h2>生成结果预览</h2><span class="ai-editable">可编辑</span></div><div class="ai-result-layout"><div><div class="ai-image-tabs" id="ai-image-tabs"></div><div class="ai-image-stage" id="ai-image-stage"><div class="ai-empty">点击“一键生成”查看图片</div></div><div class="ai-image-editor"><label for="ai-image-instruction">修改当前图片</label><textarea id="ai-image-instruction" rows="2" maxlength="2000" placeholder="例如：标题改为两行、背景换成米白色，保留其余内容"></textarea><div><button type="button" id="ai-image-edit" disabled>按要求修改这张图</button><button type="button" id="ai-image-regenerate" disabled>重新生成这张图</button></div><small>只修改当前选中的图片，不影响另一张；生成失败会保留原图。</small></div></div><div class="ai-copy-fields"><label>商品标题<select id="ai-title-select"><option value="">生成后选择标题</option></select></label><input id="ai-title" placeholder="商品标题"><label>商品描述<textarea id="ai-desc" rows="10" placeholder="生成后可编辑商品描述"></textarea></label></div></div></section>
+    </main>
+    <aside class="ai-publish-aside"><section class="ai-side-card"><div class="ai-side-title"><b>4</b><h2>发布设置</h2></div><label>发布店铺<select id="ai-shop"><option value="">读取中…</option></select></label><label>发布通道<select id="ai-channel"><option value="web_personal">个人网页版</option><option value="middleware">中台</option></select></label><p id="ai-channel-hint" class="ai-publish-help">正在核对通道…</p><label>商品价格<div class="ai-input-suffix"><input id="ai-price" type="number" min="0.01" step="0.01" value="25"><span>元</span></div></label><label>库存数量<input id="ai-stock" type="number" min="1" value="100"></label><label>商品分类<select id="ai-category"><option value="电影票">票务卡券 &gt; 电影票</option></select></label><fieldset id="ai-web-properties" class="ai-web-properties" hidden></fieldset><div class="ai-address-field"><label for="ai-location">商品所在地</label><div class="ai-address-picker"><input id="ai-location" disabled type="text" maxlength="240" autocomplete="off" role="combobox" aria-autocomplete="list" aria-controls="ai-location-options" aria-expanded="false" placeholder="搜索城市、区县或地址"><div id="ai-location-options" class="ai-address-menu" role="listbox" hidden></div></div><small id="ai-location-hint" role="status">输入地址搜索，或点击选择历史地址</small></div></section><section class="ai-side-card"><div class="ai-side-title"><b>5</b><h2>确认发布</h2></div><p class="ai-publish-help">检查两张图片、标题、描述和售价，确认后直接发布。</p><button type="button" class="ai-publish-button" id="ai-publish" disabled>➤ 发布到闲鱼</button><p class="ai-publish-status" id="ai-status">生成商品并确认内容后即可发布</p></section></aside>
+  </div>
+</section>
+<section id="ops-auto-publishing" class="ops-panel" hidden>
+ <div class="workspace-panel-head"><div><h2>自动发布</h2><p>按模板自动生成商品图、标题和文案，检查后自动发布。支持立即、指定时间和每天定时。</p></div><div class="workspace-actions"><button id="auto-v2-refresh" type="button">刷新任务</button><button id="auto-v2-create" type="button" class="primary" disabled>新建发布任务</button></div></div>
+ <p id="auto-v2-message" class="workspace-message" role="status">正在读取任务…</p>
+ <div class="auto-v2-summary"><div><span>待执行</span><b id="auto-v2-enabled-count">—</b></div><div><span>执行中 / 待核实</span><b id="auto-v2-pending-count">—</b></div><div><span>最近批次已发布商品</span><b id="auto-v2-done-count">—</b></div></div>
+ <div class="auto-v2-layout"><div><div class="auto-v2-filters"><button class="active" data-auto-filter="all">全部</button><button data-auto-filter="enabled">待执行</button><button data-auto-filter="paused">已暂停</button></div><div id="auto-v2-list" class="auto-v2-list"></div></div><aside class="auto-v2-timeline"><h3>执行时间轴</h3><div id="auto-v2-timeline"></div></aside></div>
+ <dialog id="auto-v2-dialog" class="auto-v2-dialog auto-pipeline-dialog"><form id="auto-v2-form">
+ <h3>自动生成并发布</h3><p id="auto-task-shop" class="ai-muted"></p>
+ <label>任务名称<input id="auto-task-name" required maxlength="80" placeholder="例如：万达会员座每日上新"></label>
+ <label>执行方式<select id="auto-task-mode"><option value="immediate">立即执行</option><option value="once">指定时间执行一次</option><option value="daily">每天定时执行</option><option value="window">每天在指定时段按间隔发布</option></select></label>
+ <label id="auto-once-row" hidden>指定时间<input id="auto-v2-time" type="datetime-local"></label>
+ <label id="auto-daily-row" hidden>每天时间<input id="auto-daily-time" type="time" value="09:00"></label>
+ <div id="auto-window-row" hidden>
+  <label>允许开始时间<input id="auto-window-start" type="time" value="09:00"></label>
+  <label>允许结束时间<input id="auto-window-end" type="time" value="18:00"></label>
+  <label>每篇至少间隔（分钟）<input id="auto-interval-minutes" type="number" min="1" max="1440" step="1" value="60"></label>
+  <small>同店铺的此类自动发布共用间隔；时段结束后剩余商品顺延。结果待平台确认的商品不会重复发布。</small>
+ </div>
+ <small>以上时间均为北京时间；每天定时会一直运行，直到你暂停任务。</small>
+ <fieldset><legend>商品类型与数量</legend><div id="auto-task-lines"></div><button type="button" id="auto-add-line">＋ 添加类型 / 影片</button><p id="auto-total">本次共 1 个商品</p></fieldset>
+ <label>商品售价（元）<input id="auto-price" type="number" min="0.01" max="100000" step="0.01" value="1.00" required></label>
+ <label>每个商品库存<input id="auto-stock" type="number" min="1" max="100000" step="1" value="100" required></label>
+ <label>补充要求<textarea id="auto-requirement" maxlength="2000" placeholder="可填写影院、风格和购票须知；留空则使用已保存的提示词模板"></textarea></label>
+ <label>发布通道<select id="auto-channel" required></select></label>
+ <label>商品分类<select id="auto-category" required></select></label><fieldset id="auto-properties" hidden><legend>商品属性</legend></fieldset>
+ <label>商品所在地<input id="auto-location-query" maxlength="120" placeholder="输入城市、区县或地标"></label><button id="auto-location-search" type="button">搜索地址</button><select id="auto-location" required aria-label="选择商品所在地"><option value="">请选择地址</option></select>
+ <p class="ai-muted">每批最多 100 个，逐个生成两张商品图及标题、文案后发布。使用创作设置中已保存的对应模板；AI 调用按服务商规则计费。关闭本页面不影响已保存任务，店铺执行端需保持在线。</p>
+ <label class="auto-consent"><input id="auto-confirm" type="checkbox" required>按上述配置自动生成并发布，无需逐个手动确认</label>
+ <p id="auto-v2-form-message" role="status"></p><div class="auto-v2-dialog-actions"><button id="auto-v2-cancel" type="button">取消</button><button class="primary" id="auto-v2-save" type="submit">创建并立即执行</button></div>
+ </form></dialog>
+</section>
+<section id="ops-creative-settings" class="ops-panel" hidden><div class="publish-v2-head"><div><h2>创作设置</h2><p>各类商品分别保存文案和提示词，生成时自动使用对应模板。</p></div></div><div class="creative-settings-panel"><div class="creative-connection-heading"><h3>AI 连接设置</h3><span>文案和生图可使用不同服务商，分别设置和保存。支持兼容 OpenAI 格式的接口。</span><p id="publish-v2-creative-msg" role="status" aria-live="polite">正在读取配置…</p></div><div class="creative-connections"><article class="creative-provider-card"><header><h3>文案接口</h3><span>用于商品标题和描述</span></header><label>接口地址<input id="creative-text-base" type="url" placeholder="https://服务商地址/v1" spellcheck="false"></label><label>模型名称<input id="creative-text-model" placeholder="填写该服务商支持的模型"></label><label>API 密钥<input id="creative-text-key" type="password" autocomplete="new-password" maxlength="4096" placeholder="留空保留；填写后替换" spellcheck="false"></label><span class="creative-provider-key-status" id="creative-text-key-status">正在读取…</span><label class="creative-provider-clear"><input id="creative-text-clear" type="checkbox">清除此接口密钥</label><footer><button type="button" id="creative-text-save">保存文案接口</button><span id="creative-text-msg" role="status" aria-live="polite"></span></footer></article><article class="creative-provider-card"><header><h3>生图接口</h3><span>用于主图、流程图和图片修改</span></header><label>接口地址<input id="creative-image-base" type="url" placeholder="https://服务商地址/v1" spellcheck="false"></label><label>模型名称<input id="creative-image-model" placeholder="填写该服务商支持的模型"></label><label>API 密钥<input id="creative-image-key" type="password" autocomplete="new-password" maxlength="4096" placeholder="留空保留；填写后替换" spellcheck="false"></label><span class="creative-provider-key-status" id="creative-image-key-status">正在读取…</span><label class="creative-provider-clear"><input id="creative-image-clear" type="checkbox">清除此接口密钥</label><footer><button type="button" id="creative-image-save">保存生图接口</button><span id="creative-image-msg" role="status" aria-live="polite"></span></footer></article></div><details id="creative-legacy-prompts" hidden><summary>旧版未分类提示词（保留供复制）</summary><p>旧配置无法可靠判断商品类型，未自动套入分类模板。可复制需要的内容到对应模板并保存。</p><pre id="creative-legacy-content"></pre></details><div class="creative-template-heading"><h3>商品提示词模板</h3><div class="creative-kind-tabs" role="group" aria-label="选择提示词模板"><button type="button" data-creative-kind="movie_specific" aria-pressed="true" class="active">指定影片</button><button type="button" data-creative-kind="generic" aria-pressed="false">通用电影票</button><button type="button" data-creative-kind="wanda_member" aria-pressed="false">万达会员座</button></div><p id="creative-template-hint">用于单部电影的图片和文案生成。</p></div><label>固定标题<input id="creative-fixed-title" maxlength="60" placeholder="留空则由 AI 生成"></label><label>固定文案<textarea id="creative-fixed-description" rows="7" placeholder="与固定标题一起填写，生成时逐字使用"></textarea></label><p class="creative-template-help">固定标题和文案同时填写后直接使用，不交给 AI 改写；两项都留空时使用下面的文案提示词。主图仍会自动生成。</p><label>文案提示词<textarea id="publish-v2-copy-prompt" rows="5"></textarea></label><p class="creative-template-help">主图按此处保存的完整提示词生成，不附加内置文案、配色或构图要求。重新生成也使用当前保存的提示词。</p><label>主图提示词<textarea id="publish-v2-image-prompt" rows="4"></textarea></label><label>下单流程图风格<textarea id="publish-v2-process-prompt" rows="3"></textarea></label><p class="creative-template-help">流程固定为选场次和座位、发截图询价、确认报价再下单、收到取票信息。模板中的 {movieName}、{facts}、{requirement} 会自动填入；风格设置不改变真实业务信息。</p><div class="publish-v2-inline"><button type="button" id="creative-template-save">保存指定影片模板</button><span id="creative-template-msg" role="status" aria-live="polite"></span></div><div class="creative-settings-reload"><small>切换模板会保留未保存编辑；刷新页面前请分别保存。</small></div></div></section>
+<section id="ops-products" class="ops-panel">
+    <form id="ops-search" class="ops-toolbar">
+      <input id="ops-keyword" placeholder="搜索商品标题" aria-label="商品标题">
+      <select id="ops-status" aria-label="商品状态"><option value="">全部状态</option><option value="0">在售</option><option value="-2">已下架</option><option value="1">已售</option><option value="-9">草稿</option><option value="-1">已删除</option></select>
+      <button type="submit">查询</button><span id="ops-product-count"></span>
+    </form>
+    <div class="ops-toolbar"><label><input type="checkbox" id="ops-select-all">选择当前页</label>
+      <button data-action="polish">擦亮选中</button><button data-action="up_shelf">上架选中</button>
+      <button data-action="off_shelf">下架选中</button><button data-action="edit">修改价格/库存</button>
+      <button data-action="polish_batch">逐件擦亮在售商品</button><button data-action="polish_all" title="需要鱼麦多 App 网关能力认证">平台全店擦亮</button><span id="ops-selection"></span></div>
+    <div class="ops-scroll"><table><thead><tr><th>选择</th><th>商品</th><th>售价</th><th>库存</th><th>状态</th><th>数据罗盘 · 近7天</th><th>操作</th></tr></thead><tbody id="ops-product-rows"></tbody></table></div>
+    <footer><button id="ops-prev">上一页</button><span id="ops-page">第1页</span><button id="ops-next">下一页</button></footer>
+  </section>
+  <section id="ops-analytics" class="ops-panel" hidden>
+    <div class="ops-toolbar">
+      <select id="ops-report" aria-label="报表类型"><option value="overview">店铺总览</option><option value="product_metrics" selected>商品表现</option><option value="product_ranking">商品排行与筛选</option><option value="fans_summary">粉丝汇总</option><option value="cs_overview">客服表现</option></select>
+      <select id="ops-period" aria-label="统计窗口"><option value="recent1d">近1天</option><option value="recent7d" selected>近7天</option><option value="recent30d">近30天</option></select>
+      <button id="ops-report-load">查询数据</button><button id="ops-export">导出当前页 CSV</button>
+    </div>
+    <div id="ops-ranking-controls" class="ops-toolbar" hidden>
+      <input id="ops-report-keyword" placeholder="商品标题关键词" aria-label="统计商品关键词">
+      <label>排序<select id="ops-ranking-sort"><option value="payAmt">支付金额</option><option value="payOrdCnt">成交订单</option><option value="showPv">曝光量</option><option value="ipv">浏览量</option><option value="chatUv">咨询人数</option><option value="ipvPayUcvr">支付转化率</option><option value="daysOnShelf">在架天数</option></select></label>
+      <select id="ops-ranking-direction" aria-label="排序方向"><option value="desc">从高到低</option><option value="asc">从低到高</option></select>
+      <label>最低曝光<input id="ops-min-exposure" type="number" min="0" step="1" placeholder="不限"></label>
+      <label>最高转化率（%）<input id="ops-max-conversion" type="number" min="0" step="0.01" placeholder="不限"></label>
+      <label>最少在架天数<input id="ops-min-days" type="number" min="0" step="1" placeholder="不限"></label>
+      <p>使用完整统计快照排序。缺失指标不会当作 0；设置筛选条件后，仅保留具有对应指标的商品。</p>
+    </div>
+    <p class="ops-note">平台报表为离线快照，可能滞后到 T+2。以下显示实际统计日期，不以同步时间代替。</p>
+    <p id="ops-report-time"></p><div id="ops-kpis" class="ops-kpis"></div>
+    <div class="ops-scroll" id="ops-report-table"></div>
+    <footer id="ops-metric-pages" hidden><button id="ops-metric-prev">上一页</button><span id="ops-metric-page"></span><button id="ops-metric-next">下一页</button></footer>
+  </section>
+  <section id="ops-tasks" class="ops-panel" hidden>
+    <div class="ops-toolbar"><h2>操作记录</h2><button id="ops-tasks-load">刷新记录</button></div>
+    <p class="ops-note">结果待核实的任务不会自动重试，避免重复发布或重复修改。</p>
+    <div class="ops-scroll"><table><thead><tr><th>任务</th><th>状态</th><th>计划时间</th><th>最近更新</th><th>结果</th></tr></thead><tbody id="ops-task-rows"></tbody></table></div>
+  </section>
+</main></div>
+</div>
+<dialog id="ops-detail"><form method="dialog"><button class="ops-close" aria-label="关闭详情">关闭</button></form><h2 id="ops-detail-title"></h2><div id="ops-detail-body"></div></dialog>
+<dialog id="ops-action-dialog" aria-labelledby="ops-action-title" aria-describedby="ops-action-summary"><form id="ops-action-form">
+  <header class="ops-action-header"><div><span class="ops-action-eyebrow">商品操作</span><h2 id="ops-action-title"></h2></div><button type="button" id="ops-action-dismiss" aria-label="关闭操作弹窗">×</button></header>
+  <div class="ops-action-body"><p id="ops-action-summary"></p><ul id="ops-action-items"></ul><p id="ops-action-note"></p>
+  <div id="ops-edit-fields" hidden>
+    <p>留空的字段保持不变。价格单位为元，最多两位小数。</p>
+    <label>售价 <input id="ops-edit-price" type="number" min="0.01" step="0.01"></label>
+    <label>库存 <input id="ops-edit-stock" type="number" min="0" step="1"></label>
+  </div>
+  <div id="ops-action-feedback" hidden><strong id="ops-action-feedback-title"></strong><p id="ops-action-result" role="status" aria-live="polite"></p></div></div>
+  <footer class="ops-action-footer"><button type="button" id="ops-action-close">取消</button><button type="button" id="ops-action-tasks" hidden>查看任务记录</button><button type="submit" id="ops-action-submit">确认提交</button></footer>
+</form></dialog>
+<script src="operations-entry.js"></script><script src="platform-context.js"></script><script src="taobao-publish.js"></script>
+<script src="operations-compass.js"></script><script src="theme.js"></script><script src="operations.js?v=20261105-action-dialog"></script><script src="poster-gallery.js?v=20261026-1"></script><script src="creative-settings-controller.js?v=20261105-fixed-copy"></script><script src="operations-auto.js?v=20261107-xianyu-window1"></script><script src="generated-image-cache.js?v=20261026-1"></script><script src="operations-publish-v3.js?creative-art=7&v=20261103-wanda-copy"></script>
+</body></html>

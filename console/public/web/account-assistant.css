@@ -1,0 +1,12 @@
+.account-connect h2{font-size:18px;margin:0 0 8px;color:var(--text)}
+.connect-overview{display:flex;align-items:center;justify-content:space-between;gap:20px;flex-wrap:wrap}
+.connect-overview .btn{text-decoration:none;white-space:nowrap}
+.connect-steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px;list-style:none;padding:18px 0;margin:8px 0}
+.connect-steps li{border-left:2px solid var(--accent);padding-left:14px}
+.connect-steps b{display:block;font-size:14px;color:var(--text)}
+.connect-steps span{display:block;font-size:12px;color:var(--text-muted);margin-top:8px;line-height:1.6}
+.pairing-approval{margin-top:20px;padding:18px;border-radius:12px;background:var(--accent-soft);border:1px solid var(--border)}
+.pairing-approval h3{font-size:16px;margin:0 0 10px}
+.pairing-approval p{line-height:1.8;white-space:pre-line}
+#shops-body td{vertical-align:middle}
+@media(max-width:900px){.connect-steps{grid-template-columns:repeat(2,minmax(0,1fr))}.connect-overview .btn{width:100%;text-align:center}}

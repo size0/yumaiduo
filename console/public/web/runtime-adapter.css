@@ -1,0 +1,24 @@
+/* Original visual system is unchanged. These rules only express connection state and overflow. */
+.unwired-badge{display:inline-block;padding:2px 7px;border-radius:5px;background:#f3f3f3;color:#888;font-size:11px;vertical-align:middle;margin-left:8px}
+[aria-disabled="true"]{cursor:not-allowed;opacity:.55}
+.record-cinema{display:block;max-width:260px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.record-short-id{display:inline-block;max-width:160px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.agent-detail{border:0;border-radius:16px;padding:0;width:min(700px,90vw);box-shadow:0 20px 80px #0003;background:var(--card-bg,#fff);color:var(--text,#222)}
+.agent-detail::backdrop{background:#0005;backdrop-filter:blur(3px)}
+.agent-detail .card-body{max-height:72vh;overflow:auto;padding:24px}
+.agent-detail dl{display:grid;grid-template-columns:100px 1fr;gap:14px;margin:0}
+.agent-detail dd{margin:0;overflow-wrap:anywhere;white-space:pre-wrap}
+.agent-detail textarea{width:100%;box-sizing:border-box;min-height:130px}
+.agent-runtime-note{margin:12px 0;color:#777;font-size:13px}
+
+.theme-swatch[data-key="mist"]{background:#5b7cfa}
+.theme-swatch[data-key="sky"]{background:#2f9bd4}
+.theme-swatch[data-key="mint"]{background:#2fae86}
+.theme-swatch[data-key="rose"]{background:#e8749e}
+.theme-swatch[data-key="paper"]{background:#c99a5b}
+.theme-swatch[data-key="ink"]{background:#2b3a4a}
+.theme-swatch[data-key="plain"]{background:#c9ccd4}
+
+.rule-preview-result{margin-top:6px}
+.agent-browser-access{display:flex;align-items:center;justify-content:space-between;gap:18px;padding:14px 18px;margin:10px 0 20px;background:#f7fbf9;border:1px solid #d7e7de;border-radius:10px;font-size:12px;line-height:1.9}.agent-browser-access p{margin:0}.agent-browser-access.needs-connection{background:#fff8e8;border-color:#ecdfbf;color:#765c2c}.agent-browser-access a{color:#17654f;text-decoration:underline}
+.effective-settings{margin-bottom:20px}.effective-settings-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px 28px}.effective-settings-item{min-width:0}.effective-settings-value{white-space:pre-wrap;overflow-wrap:anywhere;margin:6px 0}.effective-settings-item .hint{font-size:12px}@media(max-width:700px){.effective-settings-list{grid-template-columns:1fr}}
