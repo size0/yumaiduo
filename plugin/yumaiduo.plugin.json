@@ -22,7 +22,9 @@
     "trialEligible": true
   },
   "permissions": [
+    "im.read",
     "im.message.send",
+    "im.message.recall",
     "im.message.read",
     "order.read",
     "order.write.price_change",
