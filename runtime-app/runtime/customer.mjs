@@ -584,7 +584,7 @@ if(!state.verified_show||!state.mapping)throw fail('SHOW_REQUIRED','请先查询
         case 'update_request':{
           let seatSelectionDropped=false;
           const recognitionReference=args.recognition_reference;delete args.recognition_reference;
-          if(recognitionReference!==undefined&&(!agentInquiry(state)||String(recognitionReference)!==String(state.recognition?.recognize_id))){
+          if(recognitionReference!==undefined&&(String(recognitionReference)!==String(state.recognition?.recognize_id))){
             const validReference=String(state.recognition?.recognize_id??'');
             const hintError=fail('INQUIRY_EVIDENCE_REFERENCE_INVALID',validReference
               ?`recognition_reference 必须是本会话当前识别结果的引用。当前有效 reference=${validReference}（你传入的是 ${recognitionReference}）。用这个值重试；不要编造引用。`
@@ -614,6 +614,12 @@ if(!state.verified_show||!state.mapping)throw fail('SHOW_REQUIRED','请先查询
             const quantityChanged=Object.hasOwn(args,'quantity')&&args.quantity!==state.request.quantity;
             exactSelection=exactTextSeats||imageSeats||contextual?.selected_seats||
               (!quantityChanged&&args.selected_seats?.length&&!args.anchor_seat&&!args.relative_direction?priorExact:null);
+            // 买家本轮文字明确说出座位 → 视为可核验，不再依赖截图座位表。
+            if(!exactSelection&&Array.isArray(args.selected_seats)&&args.selected_seats.length&&String(message.text||'').trim()){
+              const said=String(message.text).replace(/\s+/g,'');
+              const statedSeats=args.selected_seats.every(n=>{const m=/^(\d+)排(\d+)/.exec(String(n).replace(/\s+/g,''));return m&&said.includes(m[1]+'排'+m[2]);});
+              if(statedSeats)exactSelection=[...args.selected_seats];
+            }
             if(exactSelection)Object.assign(args,{selected_seats:[...exactSelection],quantity:exactSelection.length,anchor_seat:'',relative_direction:'',position_note:''});
             else if(priorExact&&quantityChanged)Object.assign(args,{selected_seats:[],anchor_seat:'',relative_direction:'',position_note:''});
             else if(args.selected_seats?.length&&agentInquiry(state)&&(ownImage||(!state.request.selected_seats.length&&state.offers.some(o=>
@@ -638,7 +644,8 @@ if(!state.verified_show||!state.mapping)throw fail('SHOW_REQUIRED','请先查询
           if(Object.hasOwn(args,'selected_seats'))supplementarySelectionEdited=true;
           if(afterSaleActive(state)){
             state.after_sale_context={...(state.after_sale_context||{}),task_id:state.task_id,order_id:afterSaleOrder(state)?.order_id||state.order_lookup?.order_id||state.order_notice?.order_id,requested_corrections:{...(state.after_sale_context?.requested_corrections||{}),...structuredClone(args)},source_message_id:message.id,transactions_authorized:false};
-              {const latest={};for(const k of ['selected_seats','quantity','movie','date','time','cinema_name'])if(Object.hasOwn(args,k)&&(k!=='quantity'||Number.isSafeInteger(args.quantity)&&args.quantity>0))latest[k]=args[k];if(Object.keys(latest).length){const u=patch(state,latest);result={...u,status:'updated_for_review',paid_order_unchanged:true,summary:'已登记买家最新需求；原订单、付款事实与报价不变，不改价、不重新询价。'};}else result={status:'recorded_for_review',summary:'已记录原订单的待核对信息；原报价和订单未更改，不重新询价。',corrections:state.after_sale_context.requested_corrections};}break;
+              {const latest={};for(const k of ['selected_seats','quantity','movie','date','time','cinema_name'])if(Object.hasOwn(args,k)&&(k!=='quantity'||Number.isSafeInteger(args.quantity)&&args.quantity>0))latest[k]=args[k];if(Object.keys(latest).length){const u=patch(state,latest);// 买家发新图并给出新影院后，冲突标记随之解除，报价走新影院。
+if(state.cinema_identity_issue&&state.cinema_identity_issue.task_id===state.task_id&&Object.hasOwn(latest,'cinema_name'||''))state.cinema_identity_issue={...state.cinema_identity_issue,status:'resolved'};result={...u,status:'updated_for_review',paid_order_unchanged:true,summary:'已登记买家最新需求；原订单、付款事实与报价不变，不改价、不重新询价。'};}else result={status:'recorded_for_review',summary:'已记录原订单的待核对信息；原报价和订单未更改，不重新询价。',corrections:state.after_sale_context.requested_corrections};}break;
           }
           result=patch(state,args);
           // 保存后回读：座位没真正写入时不能报成功，否则后续会拿旧座位报价。
@@ -1107,13 +1114,25 @@ if(!state.verified_show||!state.mapping)throw fail('SHOW_REQUIRED','请先查询
             selectOrderObservation(state,result.identity,result,{kind:'verified_unpaid_binding',message_id:message.id,received_at:message.received_at??Date.now()});
             state.inquiry_context.awaiting_order=false;
           }
+          // 买家拍下后若已确认购买且尚未改价，复用现有改价工具直接完成改价，不必等模型再调一次。
+          try{
+            const offer=(state.offers||[]).findLast(o=>o&&o.status==='delivered'&&o.task_id===state.task_id
+              &&o.requirement_version===state.requirement_version&&(o.options||[]).length===1);
+            const orderId=state.bound_order?.order_id;
+            const already=(state.operations||[]).some(o=>o&&o.kind==='reprice'&&o.order_id===orderId&&['pending','running','succeeded','unknown'].includes(o.status));
+            if(offer&&orderId&&!already&&state.confirmation?.purchase_confirmed)
+              await tools.execute({function:{name:'request_reprice',arguments:JSON.stringify({offer_id:offer.offer_id})}},{signal:toolSignal});
+          }catch{}
           break;
         }
         case 'request_reprice':{
+          // 买家明确反悔后确认作废，后续消息不会把它恢复。
+          if(state.confirmation&&purchaseRevoked(message.text)){state.confirmation=null;state.confirmed_purchase=null;}
+
           const o=state.offers.find(o=>o.offer_id===args.offer_id);let c=state.confirmation;
           if(o?.alternative_recommendation&&state.alternative_selection?.offer_id!==o.offer_id)throw fail('ALTERNATIVE_SELECTION_REQUIRED','尚未选择备选，不改价或下单');
           if(currentBoundOrder(state)&&([5,6].includes(currentBoundOrder(state).status)||currentBoundOrder(state).after_sale_pending))throw fail('ORDER_CLOSED_OR_HELD','订单已关闭、退款或待核实，停止改价和采购');
-          if((!c?.purchase_confirmed||c.message_id!==message.id||c.offer_id!==o?.offer_id||c.bound_order_id!==currentBoundOrder(state)?.order_id)&&o){
+          if((!c?.purchase_confirmed||(c.message_id!==message.id&&purchaseRevoked(message.text))||c.offer_id!==o?.offer_id||c.bound_order_id!==currentBoundOrder(state)?.order_id)&&o){
             const option=o.options.find(p=>p.label===state.confirmed_purchase?.option)||o.options.length===1&&o.options[0];
             if(option&&matchingPurchase(state,o,option,message)){
               await tools.execute({function:{name:'confirm_offer',arguments:JSON.stringify({offer_id:o.offer_id,option:option.label})}},{signal:toolSignal});
@@ -1248,6 +1267,18 @@ if(!state.verified_show||!state.mapping)throw fail('SHOW_REQUIRED','请先查询
           return value;
         },
       };
+      // 买家拍下订单卡：程序直接调用既有工具完成绑单与改价。
+      // 购买确认仍由 request_reprice 内部的既有确认流程建立，程序不伪造授权。
+      if(message.kind==='submitted_order'&&message.order_id&&capabilities.bindOrder){
+        try{
+          if(!state.bound_order||state.bound_order.order_id!==message.order_id)
+            await tools.execute({function:{name:'bind_order',arguments:JSON.stringify({order_id:message.order_id})}},{signal:toolSignal});
+          const autoOffer=(state.offers||[]).findLast(o=>o&&o.status==='delivered'&&o.task_id===state.task_id&&o.requirement_version===state.requirement_version&&(o.options||[]).length===1);
+          const autoDone=(state.operations||[]).some(o=>o&&o.kind==='reprice'&&o.order_id===message.order_id&&['pending','running','succeeded','unknown'].includes(o.status));
+          if(autoOffer&&state.bound_order&&!autoDone)
+            await tools.execute({function:{name:'request_reprice',arguments:JSON.stringify({offer_id:autoOffer.offer_id})}},{signal:toolSignal});
+        }catch(error){emit({type:'auto_bind_reprice_failed',code:error?.code||'AUTO_BIND_REPRICE_FAILED'});}
+      }
       result=await runAgent({provider:agentProvider,tools:phaseTools,messages:[{role:'system',content:policy+'\n'+memberFirstPolicy+'\n'+AGENT_INQUIRY_POLICY+'\n'+INQUIRY_BUNDLE_POLICY+'\n'+BUYER_REPLY_STYLE},...state.task_history.map(({role,content})=>({role,content})),{role:'user',content:buildTaskContext(state)+'\n\n买家本轮消息：'+(message.text||'请识别本轮截图并继续处理')}],maxRounds:16,maxToolCalls:24,timeoutMs:150000,toolTimeoutMs:45000,toolTimeoutFor:name=>['quote_selected_seats','quote_wanda_inquiry'].includes(name)&&capabilities.allowProbe?125000:45000,signal:turnSignal,onEvent:e=>{emit(e);},completeAfterTools:batch=>{
     const repeated=batch.find(x=>x.name==='query_liangpiao'&&x.result?.inquiry_read_reused===true);if(repeated){emit({type:'inquiry_repeated_read_stopped',code:repeated.result.code});return '这次查询未取得有效报价，您已提供的信息已保留，需要店家核查，请先不要付款。';}
     const last=batch.at(-1),batchSucceeded=batch.every(item=>item.executed===true&&!item.result?.error&&!['error','unavailable','needs_requote'].includes(item.result?.status));

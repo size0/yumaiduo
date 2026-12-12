@@ -1791,7 +1791,15 @@ export function createRuntimeService({store,env,secret,business=(i,a,v,o)=>custo
           ack.status!=='succeeded'||!ack.message_id||!onQuoteCard(card)||!quoteCardOfferCurrent(card,state,offer)||offerExpired(offer)||
           pending.task_id!==state.task_id||pending.requirement_version!==state.requirement_version||pending.quote_id!==card.quote_id||
           pending.option!==card.option||pending.quote_card_offer_sha256!==card.quote_card_offer_sha256||pending.text!==cardCheckoutTerms(card))return {allowed:false,code:'CARD_TERMS_OBSOLETE'};
-        const option=offer.options.find(o=>o.label===card.option),current=purchaseCard(card.identity,offer,option,offerPurchaseProduct(offer,currentConfig.channel_purchase));
+        const cardConfig=await business(card.identity,'config',{});
+        const latest=store.db.prepare('SELECT * FROM commands WHERE id=?').get(row.id);
+        const source=store.db.prepare('SELECT scope,event_id,type,status,body,receipt FROM commands WHERE id=?').get(pending.source_command_id);
+        const fresh=store.session(row.scope),own=fresh?.state?.offers?.find(o=>o.offer_id===pending.offer_id);
+        if(!latest||latest.status!=='running'||!['scope','event_id','type','body'].every(k=>latest[k]===row[k])||
+          !source||!['scope','event_id','type','status','body','receipt'].every(k=>source[k]===cardRow[k])||fresh?.human||
+          !quoteCardOfferCurrent(card,fresh?.state,own)||offerExpired(own)||pending.task_id!==fresh.state.task_id||
+          !receptionAllowed(card.identity,cardConfig))return {allowed:false,code:'CARD_TERMS_OBSOLETE'};
+        const option=own.options.find(o=>o.label===card.option),current=purchaseCard(card.identity,own,option,offerPurchaseProduct(own,cardConfig.channel_purchase));
         if(!current||current.blocked||current.product_version!==card.product_version||JSON.stringify(current.payload)!==JSON.stringify(card.payload))return {allowed:false,code:'CARD_TERMS_OBSOLETE'};
       }
       if(row.type==='goods_card'){

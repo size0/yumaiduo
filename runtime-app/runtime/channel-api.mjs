@@ -266,6 +266,7 @@ export function createChannelApi({store,env,authorize,receipt,orders,taobao,manu
           const parents=store.db.prepare("SELECT id FROM commands WHERE event_id=? AND type='text' AND status='succeeded' ORDER BY rowid").all(parentEventId);
           if(!parents.length&&!onQuoteCard(command))throw Error('CHANNEL_CARD_TEXT_NOT_DELIVERED');
           wire.quote_id=command.quote_id;if(Number.isSafeInteger(command.quantity_unit_fen))wire.expected_unit_price_fen=command.quantity_unit_fen;wire.depends_on=onQuoteCard(command)?[]:parents.map(p=>'agent_'+p.id);
+          if(onQuoteCard(command))wire.pdd_on_quote_card_version=1;
         }
         return {ok:true,commands:[wire],runtime_events};
       }catch(e){await receipt(command.id,e.authorization_code?{status:'failed',code:'AGENT_AUTHORIZATION_REJECTED',diagnostic:{stage:'channel_authorize',authorization_code:e.authorization_code,rejected_at:Date.now()}}:{status:'failed',code:e.message});throw e;}

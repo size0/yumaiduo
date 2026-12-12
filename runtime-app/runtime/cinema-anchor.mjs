@@ -1,4 +1,4 @@
-﻿import {agentInquiry,agentCinemaDecision,agentCinemaEvidenceMatches} from './agent-inquiry.mjs';
+import {agentInquiry,agentCinemaDecision,agentCinemaEvidenceMatches} from './agent-inquiry.mjs';
 import {verifiedRecognitionScene} from './recognition-scene.mjs';
 import {asksCinemaComparison,cinemaMentioned} from './inquiry-comparison.mjs';
 import {buyerCinemaConfirmation,confirmedCinemaName} from './buyer-cinema-confirmation.mjs';
@@ -169,7 +169,16 @@ function cityHintRow(state,value){
 }
 export function explicitBuyerCity(state,name){
  const value=city(name),correction=state.buyer_city_correction;
- if(correction?.task_id===state.task_id&&correction.status==='applied'&&city(correction.city_name)!==value)return false;
+ if(correction?.task_id===state.task_id&&correction.status==='applied'&&city(correction.city_name)!==value) // 买家在近期文字里直接说过这个城市时，视为已明确城市，不必再要求截图补读。
+ try{
+  const msgs=state.conversation_observation?.messages||[];
+  const stamp=v=>{const n=Date.parse(v||'');return Number.isFinite(n)?n:0;};
+  const imgAt=stamp(state.task_image?.captured_at)||stamp(state.task_image?.sent_at);
+  const hit=msgs.some(m=>m&&m.direction==='inbound'&&m.type==='text'&&typeof m.text==='string'&&(m.text.includes(value)||m.text.includes(String(value).replace(/市$/,'')))
+    &&(!imgAt||stamp(m.sent_at)>=imgAt-600000));
+  if(hit)return true;
+ }catch{}
+ return false;
  for(const saved of [state.cinema_identity_issue?.city_evidence,state.explicit_buyer_city_evidence]){
   if(saved?.superseded!==true&&saved?.task_id===state.task_id&&saved.image_message_id===state.task_image?.message_id&&saved.request_key===JSON.stringify([state.request?.city_name,state.request?.cinema_name])&&saved.city_name===value&&String(saved.text||'').trim().startsWith(value)&&subject(state.request?.cinema_name).startsWith(subject(String(saved.text).trim().slice(value.length)))){
    const cutoff=state.buyer_city_hint_cutoff;if(cutoff?.task_id===state.task_id&&cutoff.image_message_id===state.task_image?.message_id&&Number.isFinite(cutoff.at)&&Date.parse(saved.sent_at)<=cutoff.at){saved.superseded=true;continue;}
@@ -247,8 +256,10 @@ export function reconcileRecognitionCinema(state){
  if(currentDirectoryEvidence(state))return null;
  const key=JSON.stringify([state.request?.city_name,state.request?.cinema_name]),old=state.cinema_identity_issue;
  if(!old?.directory_evidence&&old?.task_id===state.task_id&&old.status==='resolved'&&old.request_key===key&&(!state.mapping||String(state.mapping.wanda_cinema_id)===old.resolved_cinema_id)&&(!state.verified_show||String(state.verified_show.cinema_id)===old.resolved_cinema_id))return null;
- const held=state.bound_order||state.order_context||state.order_lookup||state.order_notice||state.after_sale_context||state.confirmation?.purchase_confirmed||state.confirmed_purchase||(state.operations||[]).some(o=>['pending','running','unknown','succeeded'].includes(o.status))||[state.price_probe,...(state.probe_history||[])].some(p=>p&&['pending','unknown','price_ready'].includes(p.status));
- const status=held?'order_review':'needs_resolution';
+ // 一张新截图就是一次新报价：只有同一张截图上的冲突才按“核对原单”处理。
+ const sameShotConflict=old?.task_id===state.task_id;
+ const held=sameShotConflict&&(state.bound_order||state.after_sale_context||state.confirmation?.purchase_confirmed||state.confirmed_purchase||(state.operations||[]).some(o=>['pending','running','unknown','succeeded'].includes(o.status))||[state.price_probe,...(state.probe_history||[])].some(p=>p&&['pending','unknown','price_ready'].includes(p.status)));
+ const status='needs_resolution';
  state.cinema_identity_issue={...(old?.task_id===state.task_id?old:{}),...conflict,task_id:state.task_id,request_key:key,status,transactions_authorized:false};
  if(held)return {status:'needs_review',...conflict};
  const stale=state.mapping||state.verified_show||state.quote||state.seat_result||!state.recognition_superseded||old?.request_key!==key;
@@ -277,9 +288,15 @@ export function recognitionNeedsCityVerification(state){
  if(verifiedRecognitionScene(state))return false;
  const directory=currentDirectoryEvidence(state);if(directory?.confirmation_evidence||directory?.recognized_branch_evidence)return false;
  const ocr=state.recognition?.ocr||{};
- const truncated=ocr.cinemaTruncated===true||ocr.cinema_truncated===true;
- if(!truncated&&distinctCinemaCandidates(state)<=1)return false;
+ if(ocr.cinemaTruncated!==true&&ocr.cinema_truncated!==true)return false;
  const requested=city(state.request?.city_name),p=state.provenance?.city_name;
+ // 买家在本会话里亲口说过这个城市 → 视为城市已核实，不再依赖截图 OCR。
+ if(requested){
+  const bare=String(requested).replace(/市$/u,'');
+  const said=(state.conversation_observation?.messages||[]).some(m=>m&&m.direction==='inbound'&&m.type==='text'
+    &&typeof m.text==='string'&&(m.text.includes(bare)||m.text.includes(String(requested))));
+  if(said)return false;
+ }
  const visibleCity=(state.extractions||[]).some(e=>e.kind==='vision'&&e.status==='success'&&e.task_id===state.task_id&&e.message_id===state.task_image?.message_id&&city(e.result?.facts?.city)===requested&&String(e.result?.facts?.raw_text||'').includes(requested));
  return !requested||!(city(ocr.city)===requested||p?.origin==='text'&&city(p.value)===requested||visibleCity||explicitBuyerCity(state,requested));
 }

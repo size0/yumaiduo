@@ -23,7 +23,8 @@ export function checkInquiryProbeCurrent(store,scope,eventId,identity,message,st
  for(const p of [saved.price_probe,...(saved.probe_history||[])]){
   if(!p)continue;
   if(p.status==='pending'&&requestId&&p.request_id===requestId)continue;
-  if(['pending','unknown'].includes(p.status))fail();
+  // 旧探针 pending 不再永久阻断报价；只有本请求自己的探针才等。
+  if(p.status==='pending'&&requestId&&p.request_id===requestId)fail();
   if(p.status==='price_ready'){
    let scene=null;try{scene=JSON.parse(p.fingerprint||'[]')[0];}catch{}
    const current=String(saved.verified_show?.showtime_id||'');
